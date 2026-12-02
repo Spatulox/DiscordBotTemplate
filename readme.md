@@ -21,7 +21,7 @@ The full documentation lives in the [wiki](../../wiki).
 
 | Template | discord.js | `@spatulox/simplediscordbot` | Node |
 |---|---|---|---|
-| current | 14.x | 4.x | >= 18.17 |
+| current | 14.x | 5.x | >= 18.17 |
 
 The badges above read `package.json` straight from the repository, so they
 always show what this branch actually depends on — nothing to keep in sync by
@@ -31,6 +31,12 @@ A new discord.js major means a new template major. The
 [releases](../../releases) say what changed, and each one is tagged:
 `git checkout <tag>` gets you back the state that worked with the previous
 major.
+
+### Upgrading from `@spatulox/simplediscordbot` 4.x
+
+`BotConfig.botName` no longer exists: remove it from your config. The name is
+read from the Discord account once the client is ready, and is available as
+`Bot.botName` (read-only, empty before that).
 
 ### Upgrading from `@spatulox/simplediscordbot` 3.x
 
