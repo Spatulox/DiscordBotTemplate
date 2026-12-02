@@ -28,7 +28,7 @@ The full documentation lives in the [wiki](../../wiki).
 
 | Template | discord.js | `@spatulox/simplediscordbot` | Node |
 |---|---|---|---|
-| current | 14.x | 4.x | >= 18.17 |
+| current | 14.x | 5.x | >= 18.17 |
 
 The badges above read `package.json` straight from this branch, so they always
 show what it actually depends on — nothing to keep in sync by hand.
@@ -37,6 +37,12 @@ A new discord.js major means a new template major. The
 [releases](../../releases) say what changed, and each one is tagged:
 `git checkout <tag>` gets you back the state that worked with the previous
 major.
+
+### Upgrading from `@spatulox/simplediscordbot` 4.x
+
+`BotConfig.botName` no longer exists: remove it from your config. The name is
+read from the Discord account once the client is ready, and is available as
+`Bot.botName` (read-only, empty before that).
 
 ### Upgrading from `@spatulox/simplediscordbot` 3.x
 
@@ -234,7 +240,7 @@ in the `module_ui` channel.
 1. Copy `src/bot_one/` to `src/bot_three/`.
 2. Add `BOT_THREE = "bot_three"` to `src/share/BotType.ts` — the value must
    match the folder name.
-3. In the new folder, update `dotenv.config({path})` in `index.ts`, `botName`,
+3. In the new folder, update `dotenv.config({path})` in `index.ts`,
    the `BOT` constant in both `Register*.ts`, and the `name` of every
    `handler/**/*.json` so it does not clash with another bot on the same server.
 4. Create `src/bot_three/.env.bot_three` with its own token and

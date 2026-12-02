@@ -18,7 +18,7 @@ export async function ping(interaction: ChatInputCommandInteraction) {
     try {
         const latency = Math.round(interaction.client.ws.ping)
         await interaction.reply({
-            embeds: [EmbedManager.success(`Pong ! \`${latency}ms\` — from **${Bot.config.botName}**`)]
+            embeds: [EmbedManager.success(`Pong ! \`${latency}ms\` — from **${Bot.botName}**`)]
         })
     } catch (error) {
         Bot.log.error(`ping command failed : ${error}`)
