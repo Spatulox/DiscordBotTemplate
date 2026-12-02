@@ -58,7 +58,11 @@ export class Handlers {
         const path = `./handler/${category}${this.path}/${handler}.json`;
 
         try {
-            const data = await FileManager.readJsonFile(path)
+            // readJsonFile logs and returns false on failure, it never throws
+            const data = await FileManager.readJsonFile<JsonData>(path)
+            if (data === false) {
+                throw new Error("missing file or invalid JSON")
+            }
             jsonCache[cacheKey] = data;
             return data;
         } catch (error) {
